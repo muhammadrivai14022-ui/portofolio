@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Muhammad Rivai (Apai) | Web Developer & Pembuat Tools Interaktif</title>
 <meta name="description" content="Portofolio resmi Muhammad Rivai (Apai), web developer. Project: APAIX TOOLS, Revive ID (edukasi daur ulang), kamera hand filter, game hand detect, dan aplikasi kamera.">
-<meta name="theme-color" content="#02030a">
+<meta name="theme-color" content="#09090b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2302030a'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%238b9bff'%3EAX%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:title" content="Muhammad Rivai (Apai) | Web Developer & Pembuat Tools Interaktif"><meta property="og:description" content="Portofolio resmi Muhammad Rivai (Apai), web developer. Project: APAIX TOOLS, Revive ID (edukasi daur ulang), kamera hand filter, game hand detect, dan aplikasi kamera."><meta property="og:locale" content="id_ID">
 <meta name="twitter:card" content="summary">
@@ -30,11 +30,11 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Playfair+Display:ital,wght@1,600&family=Bebas+Neue&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Playfair+Display:ital,wght@1,600&family=Bebas+Neue&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
 /* Layout: satu kolom lebar nyaman. Nama dan sosmed di paling atas, lalu perkenalan, karya dalam bingkai HP, cerita pembuatan. */
 :root {
-  --bg: #02030a;
+  --bg: #09090b;
   --surface: rgba(12, 17, 38, .82);
   --ink: #f1f5ff;
   --ink-soft: #a3adc8;
@@ -44,7 +44,7 @@
   --sun: #ffc233;
   --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-serif: "Instrument Serif", "Playfair Display", Georgia, serif;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -274,11 +274,51 @@ a.btn.ghost { background: rgba(255,255,255,.04); color: var(--ink); border-color
 .hmask svg{width:100%;height:100%;display:block}
 .hmask.on{opacity:1;transform:scale(1)}
 .hspot{z-index:3;cursor:pointer;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+
+/* ===== Loader intro ===== */
+#intro{position:fixed;inset:0;z-index:100;background:#09090b;color:#e8e8ea;font-family:var(--font-display);display:grid;place-items:center;clip-path:circle(150% at 50% 50%);transition:clip-path .9s cubic-bezier(.7,0,.2,1);animation:introFail .1s 7s forwards}
+#intro.out{clip-path:circle(0% at 50% 50%)}
+@keyframes introFail{to{visibility:hidden;pointer-events:none}}
+#intro .mid{display:grid;justify-items:center;gap:22px}
+#intro .ring{position:relative;width:112px;height:112px}
+#intro .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+#intro .ring circle{fill:none;stroke-width:2}
+#intro .ring .bg{stroke:#1d1d22}
+#intro .ring .fg{stroke:#8b9bff;stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289}
+#intro .ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 1.5rem var(--font-display);color:#8b9bff;letter-spacing:.04em}
+#intro .word{height:1.2em;font:700 clamp(1.6rem,6vw,2.4rem)/1.2 var(--font-display);letter-spacing:.32em;text-transform:uppercase;text-indent:.32em;transition:opacity .3s,transform .3s}
+#intro .word.sw{opacity:0;transform:translateY(8px)}
+#intro .num{font:500 .8rem var(--font-body);letter-spacing:.3em;color:#8a8a92;font-variant-numeric:tabular-nums}
+#intro button{all:unset;cursor:pointer;position:absolute;right:24px;top:max(22px,env(safe-area-inset-top,0px));font:500 .65rem var(--font-body);letter-spacing:.25em;color:#8a8a92}
+body.ld{overflow:hidden}
+
+/* ===== Hero 2 kolom ===== */
+:root{--bg:#09090b}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:center;gap:20px;padding-top:28px}
+.copy{display:grid;gap:18px;will-change:transform}
+.copy .kicker{color:#8a8a92;font-size:.68rem;letter-spacing:.22em}
+h1{display:block}
+#nama{font:italic 400 clamp(3rem,14vw,5rem)/.98 var(--font-serif);letter-spacing:-.01em;color:#fff}
+.role-line{margin:0;font-size:1.25rem;color:#8a8a92}
+.role-line .typed{font:italic 400 1.45rem var(--font-serif);color:#fff;min-height:0}
+.role{font-size:.95rem;max-width:44ch}
+.top .btn{border-radius:999px;padding:11px 20px;font-size:.85rem}
+.top .btn.grad{background:#f4f4f5;color:#09090b;border-color:#f4f4f5}
+.top a.btn.ghost{background:#141416;border-color:#26262b}
+.top .social{gap:4px 18px}
+.top .social a,.top .social a:hover{padding:0;background:none;border:0;border-radius:0;transform:none}
+.top .social .ico,.top .social small{display:none}
+.top .social b{font:500 .78rem var(--font-body);color:#8a8a92}
+.top .social b::after{content:" \2197"}
+.pill{background:rgba(14,14,16,.85);border-color:#222228}
+.pill a.on{background:#1c1c20}
+@media(min-width:900px){.wrap{max-width:1120px}.top{grid-template-columns:minmax(0,1fr) 400px;gap:48px;min-height:calc(100vh - 90px)}#nama{font-size:clamp(4rem,7vw,6.2rem)}.role-line{font-size:1.4rem}.role-line .typed{font-size:1.65rem}.role{font-size:1.05rem}.stage{width:400px;height:620px}}
+@media(max-width:760px){.top{grid-template-columns:1fr}.stage{height:560px}}
 </style>
-</head><body>
+</head><body class="ld">
+<div id="intro" aria-hidden="true"><button type="button" id="skip">LEWATI &nearr;</button><div class="mid"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="46"/><circle class="fg" id="ib" cx="50" cy="50" r="46"/></svg><b>AX</b></div><div class="word" id="iw">Ide</div><div class="num" id="in">000</div></div></div>
 
 <div class="follow" id="follow" aria-hidden="true"></div>
-<div class="orb a" aria-hidden="true"></div><div class="orb b" aria-hidden="true"></div><div class="orb c" aria-hidden="true"></div>
 <canvas id="stars" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></symbol>
@@ -290,10 +330,12 @@ a.btn.ghost { background: rgba(255,255,255,.04); color: var(--ink); border-color
     <a href="#home" class="on">Home</a><a href="#tentang">Tentang</a><a href="#karya">Portfolio</a><a href="#progres">Progres</a><a href="#cerita">Cerita</a><a href="#kontak">Kontak</a>
   </nav>
   <header class="top" id="home">
-    <h1><span class="hello">Hello, I'm</span><span id="nama">Muhammad Rivai</span></h1>
-    <p class="typed" id="typed" aria-hidden="true">Web Developer</p>
+    <div class="copy">
+    <p class="kicker">COLLECTION '26 &middot; @APAIX</p>
+    <h1><span id="nama">Muhammad Rivai</span></h1>
+    <p class="role-line">Seorang <span class="typed" id="typed" aria-hidden="true">Web Developer</span> asal Kota Jambi.</p>
     <p class="role">Saya membuat website, tools, dan proyek interaktif: dari kumpulan alat harian, website edukasi lingkungan, sampai kamera dan game berbasis deteksi tangan.</p>
-    <div class="cta"><a class="btn grad" href="#karya">Lihat Karya &rarr;</a><a class="btn ghost" href="#kontak">Hubungi Saya &nearr;</a></div>
+    <div class="cta"><a class="btn grad" href="#karya">Lihat Karya</a><a class="btn ghost" href="#apaix">APAIX TOOLS</a><a class="btn ghost" href="#kontak">Hubungi saya</a></div>
     <ul class="social" aria-label="Sosial media">
       <li><a href="https://www.instagram.com/mhammadrivai" target="_blank" rel="noopener">
         <span class="ico ig"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ig"/></svg></span>
@@ -305,9 +347,9 @@ a.btn.ghost { background: rgba(255,255,255,.04); color: var(--ink); border-color
         <span class="ico wa"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></span>
         <span><b>WhatsApp</b><small>+62 895-3277-82730</small></span></a></li>
     </ul>
-  
+    </div>
     <div class="stage" id="stage">
-      <svg class="lanyard" id="lanyard" aria-hidden="true"><defs><linearGradient id="strapg" x1="0" x2="1"><stop offset="0" stop-color="#0d1738"/><stop offset="1" stop-color="#1c2a66"/></linearGradient></defs><path id="strap" fill="none" stroke="url(#strapg)" stroke-width="18" stroke-linecap="butt"/><text font-size="7.5" font-weight="700" fill="#9fb0e8" letter-spacing="2.2" dy="2.6" style="font-family:Inter,sans-serif"><textPath href="#strap">MUHAMMAD RIVAI &bull; APAIX TOOLS &bull; MUHAMMAD RIVAI &bull; APAIX TOOLS &bull; MUHAMMAD RIVAI &bull; APAIX TOOLS &bull; MUHAMMAD RIVAI &bull; APAIX TOOLS &bull;</textPath></text></svg>
+      <svg class="lanyard" id="lanyard" aria-hidden="true"><defs><linearGradient id="strapg" x1="0" x2="1"><stop offset="0" stop-color="#020203"/><stop offset="1" stop-color="#0b0b0f"/></linearGradient></defs><path id="strap" fill="none" stroke="url(#strapg)" stroke-width="18" stroke-linecap="butt"/><text font-size="7.5" font-weight="700" fill="#34343c" letter-spacing="2.2" dy="2.6" style="font-family:Inter,sans-serif"><textPath href="#strap">MUHAMMAD RIVAI &bull; APAIX TOOLS &bull; MUHAMMAD RIVAI &bull; APAIX TOOLS &bull; MUHAMMAD RIVAI &bull; APAIX TOOLS &bull; MUHAMMAD RIVAI &bull; APAIX TOOLS &bull;</textPath></text></svg>
       <div class="idcard" id="idcard" aria-label="Nametag Muhammad Rivai">
         <div class="card-in">
           <div class="clip" aria-hidden="true"><i class="ring"></i><i class="jaw"></i></div>
@@ -566,11 +608,16 @@ a.btn.ghost { background: rgba(255,255,255,.04); color: var(--ink); border-color
   if (window.gsap) {
     gsap.registerPlugin(ScrollTrigger, SplitText);
     var split = SplitText.create('#nama', { type: 'words,chars', wordsClass: 'nw' });
-    var tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
     tl.from('.kicker', { y: 12, opacity: 0, duration: .5 }, 0)
       .from(split.chars, { yPercent: 110, opacity: 0, rotate: 6, duration: .8, stagger: .04 }, .1)
       .from('.role', { y: 16, opacity: 0, duration: .6 }, .6)
-      .from('.top .social li', { y: 18, opacity: 0, duration: .5, stagger: .1 }, .75);
+      .from('.top .social li', { y: 18, opacity: 0, duration: .5, stagger: .1 }, .75)
+      .from('.top .btn', { y: 14, opacity: 0, duration: .5, stagger: .08 }, .7)
+      
+      .from('#idcard', { y: -950, duration: 1.5, ease: 'bounce.out', onComplete: function () { window.__drop = 0; } }, .25);
+    window.__drop = 1;
+    window.__heroIn = function () { tl.play(); };
 
     gsap.utils.toArray('section').forEach(function (sec) {
       gsap.from(sec.children, { y: 36, opacity: 0, duration: .8, ease: 'power3.out', stagger: .12,
@@ -634,7 +681,7 @@ a.btn.ghost { background: rgba(255,255,255,.04); color: var(--ink); border-color
   var cv = document.getElementById('stars'), cx = cv.getContext('2d'), W, H, stars = [], dpr = Math.min(window.devicePixelRatio || 1, 2);
   function size() {
     W = window.innerWidth; H = window.innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = W < 600 ? 90 : 160; stars = [];
+    var n = W < 600 ? 45 : 90; stars = [];
     for (var i = 0; i < n; i++) stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + .3, p: Math.random() * 6.28, s: Math.random() * .02 + .005 });
   }
   function draw() {
@@ -686,7 +733,9 @@ a.btn.ghost { background: rgba(255,255,255,.04); color: var(--ink); border-color
     strap.setAttribute('d', 'M' + ax() + ' -10 Q' + mx + ' ' + my + ' ' + cxp + ' ' + cyp);
     gsap.set(card, { rotation: Math.max(-35, Math.min(35, x / 5)), transformOrigin: '50% 0' });
   }
-  gsap.ticker.add(drawStrap); drawStrap();
+  var copy = document.querySelector('.copy'), qx = gsap.quickTo(copy, 'x', { duration: .9, ease: 'power3.out' }), qy = gsap.quickTo(copy, 'y', { duration: .9, ease: 'power3.out' });
+  function follow() { if (window.__drop) return; qx(gsap.getProperty(card, 'x') * .08); qy(gsap.getProperty(card, 'y') * .08); }
+  gsap.ticker.add(drawStrap); gsap.ticker.add(follow); drawStrap();
   if (!reduce) gsap.to(inner, { rotation: 2.2, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1, startAt: { rotation: -2.2 } });
   function springBack() { back = gsap.to(card, { x: 0, y: 0, duration: 1.8, ease: 'elastic.out(1, 0.35)' }); }
   Draggable.create(card, {
@@ -796,6 +845,31 @@ a.btn.ghost { background: rgba(255,255,255,.04); color: var(--ink); border-color
   window.addEventListener('pointerup',off);
   window.addEventListener('pointercancel',off);
   window.addEventListener('blur',off);
+})();
+</script>
+<script>
+(function(){
+  var el=document.getElementById('intro'),iw=document.getElementById('iw'),inn=document.getElementById('in'),ib=document.getElementById('ib'),
+  words=['Ide','Kode','Karya'],cur=0,t0=performance.now(),D=2600,done=false;
+  function pad(n){return ('00'+n).slice(-3)}
+  function end(){
+    if(done)return;done=true;el.classList.add('out');
+    setTimeout(function(){document.body.classList.remove('ld');if(window.__lenis)window.__lenis.start();if(window.__heroIn)window.__heroIn();},350);
+    setTimeout(function(){el.remove()},1000);
+  }
+  if(window.__lenis)window.__lenis.stop();
+  document.getElementById('skip').onclick=end;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){end();return;}
+  (function tick(now){
+    if(done)return;
+    var p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,2.2),n=Math.round(e*100);
+    inn.textContent=pad(n);ib.style.strokeDashoffset=289*(1-e);
+    var w=Math.min(2,Math.floor(e*3));
+    if(w!==cur){cur=w;iw.classList.add('sw');setTimeout(function(){iw.textContent=words[cur];iw.classList.remove('sw')},300)}
+    if(p>=1){setTimeout(end,250);return}
+    requestAnimationFrame(tick);
+  })(t0);
+  setTimeout(function(){if(window.__heroIn)window.__heroIn()},7500);
 })();
 </script>
 </body></html>
