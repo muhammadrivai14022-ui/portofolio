@@ -368,6 +368,11 @@ h1{display:block}
 .hx-pw{z-index:2}.hx-t{z-index:1}.hx-g{z-index:4}.hx-s{z-index:5}
 .hx-t{position:absolute;left:0;right:0;top:38%;margin:0;text-align:center;font:700 clamp(2.5rem,13vw,5.2rem)/1.05 var(--font-display);color:#fff;letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.35);will-change:transform}
 .hx-t span{display:block}
+body:not(.ld) .hx-t span{animation:hxr 1s cubic-bezier(.2,.7,.2,1) backwards}
+body:not(.ld) .hx-t span+span{animation-delay:.12s}
+body:not(.ld) .hx-p{animation:hxp 1.3s .15s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes hxr{from{opacity:0;transform:translateY(40px)}}
+@keyframes hxp{from{opacity:0;transform:translateY(70px) scale(.96)}}
 .hx-pw{position:absolute;left:0;right:0;bottom:6%;height:70svh;display:flex;justify-content:center}
 .hx-p{height:100%;width:auto;filter:brightness(.8) contrast(1.05) saturate(.9);will-change:transform}
 .hx-g{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(to top,#04050b 0,#04050b 28%,rgba(4,5,11,0))}
@@ -376,6 +381,23 @@ h1{display:block}
 body.ld .hx-t,body.ld .hx-pw{opacity:0}
 @media(min-width:900px){.hx-t{font-size:clamp(4.5rem,8vw,7.5rem);top:34%}.hx-pw{height:76svh}}
 @media(prefers-reduced-motion:reduce){.mascot,.mascot svg{transition:none;animation:none}}
+
+/* ===== Folder hasil project ===== */
+.folds{display:grid;gap:34px;margin-top:30px}
+@media(min-width:760px){.folds{grid-template-columns:1fr 1fr}}
+.fold{position:relative;width:min(100%,400px);height:350px;margin:46px auto 0}
+.fb{position:absolute;left:0;right:0;top:34px;bottom:0;border-radius:28px;background:linear-gradient(#25262c,#17171b);border:1px solid #2c2c33}
+.fb::before{content:"";position:absolute;left:0;top:-22px;width:42%;height:30px;border-radius:20px 20px 0 0;background:#25262c;border:1px solid #2c2c33;border-bottom:0}
+.fold .pg{position:absolute;left:50%;top:6px;width:62%;height:230px;object-fit:cover;object-position:top;border-radius:14px;border:1px solid #33343c;box-shadow:0 10px 24px rgba(0,0,0,.45);background:#111;transform-origin:50% 100%;transform:translateX(-50%) translateX(calc((var(--i) - (var(--n) - 1)/2)*var(--sp)*.35)) rotate(calc((var(--i) - (var(--n) - 1)/2)*var(--rot)*.5));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.fold.open .pg{transform:translateX(-50%) translateX(calc((var(--i) - (var(--n) - 1)/2)*var(--sp))) translateY(-58px) rotate(calc((var(--i) - (var(--n) - 1)/2)*var(--rot)))}
+#hasil{overflow-x:clip}
+.ff{position:absolute;left:0;right:0;bottom:0;height:58%;border-radius:28px;background:linear-gradient(rgba(70,72,84,.9),rgba(20,20,24,.98));border:1px solid #33343c;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:20px 20px 22px}
+.fo{all:unset;cursor:pointer;display:grid;gap:4px;flex:1;min-width:0;-webkit-tap-highlight-color:transparent}
+.fo:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:8px}
+.ft{font:700 1.5rem/1.1 var(--font-display);color:#f4f4f5}
+.fs{font-size:.85rem;color:#9a9aa3}
+.fl{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#141418;border:1px solid #33343c;color:#f4f4f5;text-decoration:none;font-size:1.3rem}
+@media(prefers-reduced-motion:reduce){.fold .pg{transition:none}}
 </style>
 </head><body class="ld">
 <div id="intro" aria-hidden="true"><button type="button" id="skip">LEWATI &nearr;</button><div class="mid"><div class="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="46"/><circle class="fg" id="ib" cx="50" cy="50" r="46"/></svg><b>AX</b></div><div class="word" id="iw">Ide</div><div class="num" id="in">000</div></div></div>
@@ -537,6 +559,13 @@ body.ld .hx-t,body.ld .hx-pw{opacity:0}
       <ul class="wins"><li><h3>Karya pertama selesai</h3><p>APAIX TOOLS dibuat dari nol, dari hari pertama belajar membuat website.</p></li><li><h3>50+ alat dalam satu halaman</h3><p>Dari kalkulator sampai Design Studio, Video Studio, dan sistem top up.</p></li><li><h3>AI custom buatan sendiri</h3><p>APAIX AI dengan halaman chat dan bubble yang riwayatnya sama.</p></li><li><h3>Chat realtime antar member</h3><p>Member bisa ngobrol langsung, dan owner bisa menghapus pesan supaya tetap sopan.</p></li><li><h3>Beberapa proyek berbeda jalan online</h3><p>Dari tools harian dan website edukasi Revive ID sampai kamera dengan hand tracking.</p></li><li><h3>Semuanya dibuat lewat HP</h3><p>Tanpa laptop dan PC, dikerjakan sedikit demi sedikit.</p></li></ul>
     </div>
   </section>
+
+  <section id="hasil" aria-labelledby="t-hasil">
+    <h2 id="t-hasil">Hasil project</h2>
+    <p class="role">Ketuk folder untuk melihat tampilannya.</p>
+    <div class="folds"><div class="fold" style="--n:5;--sp:44px;--rot:6deg"><div class="fb"></div><img class="pg" style="--i:0" src="revive-1.webp" alt="Revive ID 1" width="420" height="583" loading="lazy" decoding="async"><img class="pg" style="--i:1" src="revive-2.webp" alt="Revive ID 2" width="420" height="583" loading="lazy" decoding="async"><img class="pg" style="--i:2" src="revive-3.webp" alt="Revive ID 3" width="420" height="583" loading="lazy" decoding="async"><img class="pg" style="--i:3" src="revive-4.webp" alt="Revive ID 4" width="420" height="583" loading="lazy" decoding="async"><img class="pg" style="--i:4" src="revive-5.webp" alt="Revive ID 5" width="420" height="583" loading="lazy" decoding="async"><div class="ff"><button type="button" class="fo" aria-expanded="false"><span class="ft">Revive ID</span><span class="fs">Website edukasi daur ulang</span></button><a class="fl" href="https://revive-id.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Buka Revive ID">&nearr;</a></div></div><div class="fold" style="--n:3;--sp:80px;--rot:9deg"><div class="fb"></div><img class="pg" style="--i:0" src="apaix-1.webp" alt="APAIX TOOLS 1" width="420" height="583" loading="lazy" decoding="async"><img class="pg" style="--i:1" src="apaix-2.webp" alt="APAIX TOOLS 2" width="420" height="583" loading="lazy" decoding="async"><img class="pg" style="--i:2" src="apaix-3.webp" alt="APAIX TOOLS 3" width="420" height="583" loading="lazy" decoding="async"><div class="ff"><button type="button" class="fo" aria-expanded="false"><span class="ft">APAIX TOOLS</span><span class="fs">Kumpulan tools harian</span></button><a class="fl" href="https://apaix-tools-ps91.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Buka APAIX TOOLS">&nearr;</a></div></div></div>
+  </section>
+
 
 
   
@@ -1007,13 +1036,27 @@ body.ld .hx-t,body.ld .hx-pw{opacity:0}
   function pos(){var a=pill.querySelector('a.on')||links[0],r=a.getBoundingClientRect(),p=pill.getBoundingClientRect();m.style.transform='translate3d('+(r.left+r.width/2-22).toFixed(1)+'px,'+(p.top-42).toFixed(1)+'px,0)'}
   var mo=new MutationObserver(pos);links.forEach(function(a){mo.observe(a,{attributes:true,attributeFilter:['class']})});
   pill.addEventListener('scroll',pos,{passive:true});addEventListener('resize',pos);addEventListener('load',pos);pos();
-  var hx=document.getElementById('home'),t=hx.querySelector('.hx-t'),p=hx.querySelector('.hx-p'),ms=[].slice.call(hx.querySelectorAll('.hx-m')),tk=false;
+  var hx=document.getElementById('home'),t=hx.querySelector('.hx-t'),p=hx.querySelector('.hx-p'),ms=[].slice.call(hx.querySelectorAll('.hx-m')),vis=true,cur=0,run=false;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var k=[.06,.14];
-  function par(){tk=false;var y=scrollY,h=hx.offsetHeight;if(y>h)return;
-    t.style.transform='translate3d(0,'+(y*.3).toFixed(1)+'px,0)';p.style.transform='translate3d(0,'+(y*.08).toFixed(1)+'px,0)';
-    ms.forEach(function(e,i){e.style.transform='translate3d(0,'+(y*k[i]).toFixed(1)+'px,0)'})}
-  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(par)}},{passive:true});
+  function loop(){
+    var h=hx.offsetHeight,y=Math.max(0,-hx.getBoundingClientRect().top);cur+=(y-cur)*.14;
+    var f=Math.min(1,cur/(h*.7));
+    t.style.transform='translate3d(0,'+(cur*.55).toFixed(1)+'px,0) scale('+(1+f*.12).toFixed(3)+')';t.style.opacity=(1-f*1.1).toFixed(2);
+    p.style.transform='translate3d(0,'+(cur*.14).toFixed(1)+'px,0) scale('+(1+cur*.00022).toFixed(3)+')';
+    ms[0].style.transform='translate3d(0,'+(cur*.1).toFixed(1)+'px,0) scale('+(1+cur*.00035).toFixed(3)+')';
+    if(ms[1])ms[1].style.transform='translate3d(0,'+(cur*.34).toFixed(1)+'px,0) scale('+(1+cur*.0004).toFixed(3)+')';
+    if(vis||Math.abs(y-cur)>.5)requestAnimationFrame(loop);else run=false;
+  }
+  new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!run){run=true;requestAnimationFrame(loop)}},{rootMargin:'50px'}).observe(hx);
+})();
+</script>
+<script>
+(function(){
+  var fs=[].slice.call(document.querySelectorAll('.fold'));
+  fs.forEach(function(f){var b=f.querySelector('.fo');b.addEventListener('click',function(){b.setAttribute('aria-expanded',String(f.classList.toggle('open')))})});
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var f=e.target;setTimeout(function(){f.classList.add('open');f.querySelector('.fo').setAttribute('aria-expanded','true')},400);io.unobserve(f)}})},{threshold:.6});
+  fs.forEach(function(f){io.observe(f)});
 })();
 </script>
 </body></html>
