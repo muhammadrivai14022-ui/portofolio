@@ -71,7 +71,7 @@ var f=document.getElementById('gf');if(f){if(f.sheet)f.media='all';else f.addEve
       cx.globalAlpha = .35 + .65 * Math.abs(Math.sin(t.p)); cx.fillStyle = '#dfe7ff'; cx.beginPath(); cx.arc(t.x, t.y, t.r, 0, 6.283); cx.fill(); }
     if (!reduce) requestAnimationFrame(draw);
   }
-  size(); draw(); window.addEventListener('resize', function () { size(); if (reduce) draw(); });
+  size(); if (stars.length) draw(); window.addEventListener('resize', function () { size(); if (reduce) draw(); });
 
   /* Teks mengetik */
   var tp = document.getElementById('typed'), words = ['Web Developer', 'Pembuat Tools Interaktif', 'Hand Tracking & Kamera', 'Dibuat lewat HP'], wi = 0, ci = 0, del = false;
@@ -116,7 +116,11 @@ var f=document.getElementById('gf');if(f){if(f.sheet)f.media='all';else f.addEve
   }
   var copy = document.querySelector('.copy'), qx = gsap.quickTo(copy, 'x', { duration: .9, ease: 'power3.out' }), qy = gsap.quickTo(copy, 'y', { duration: .9, ease: 'power3.out' });
   function follow() { if (window.__drop) return; qx(gsap.getProperty(card, 'x') * .08); qy(gsap.getProperty(card, 'y') * .08); }
-  gsap.ticker.add(drawStrap); gsap.ticker.add(follow); drawStrap();
+  drawStrap();
+  new IntersectionObserver(function (e) {
+    gsap.ticker.remove(drawStrap); gsap.ticker.remove(follow);
+    if (e[0].isIntersecting) { gsap.ticker.add(drawStrap); gsap.ticker.add(follow); }
+  }, { rootMargin: '100px' }).observe(stage);
   if (!reduce) gsap.to(inner, { rotation: 2.2, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1, startAt: { rotation: -2.2 } });
   function springBack() { back = gsap.to(card, { x: 0, y: 0, duration: 1.8, ease: 'elastic.out(1, 0.35)' }); }
   Draggable.create(card, {
@@ -246,7 +250,7 @@ var f=document.getElementById('gf');if(f){if(f.sheet)f.media='all';else f.addEve
     var x2=dc.getContext('2d');x2.fillStyle='#5b7bff';x2.beginPath();for(var j=0;j<dots.length;j++){var q=dots[j];x2.moveTo(q[0]+q[2],q[1]);x2.arc(q[0],q[1],q[2],0,6.2832)}x2.fill();
     draw(prog());addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);
   };
-  img.src=cv.dataset.src;
+  new IntersectionObserver(function(e,ob){if(e[0].isIntersecting){ob.disconnect();img.src=cv.dataset.src}},{rootMargin:'300px'}).observe(sec);
 })();
 
 ;
