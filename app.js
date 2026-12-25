@@ -223,29 +223,7 @@ var f=document.getElementById('gf');if(f){if(f.sheet)f.media='all';else f.addEve
 
 ;
 
-(function(){
-  var el=document.getElementById('intro'),iw=document.getElementById('iw'),inn=document.getElementById('in'),ib=document.getElementById('ib'),
-  words=['Ide','Kode','Karya'],cur=0,t0=performance.now(),D=900,done=false;
-  function pad(n){return ('00'+n).slice(-3)}
-  function end(){
-    if(done)return;done=true;el.classList.add('out');
-    setTimeout(function(){document.body.classList.remove('ld');if(window.__lenis)window.__lenis.start();if(window.__heroIn)window.__heroIn();},750);
-    setTimeout(function(){el.remove()},1000);
-  }
-  if(window.__lenis)window.__lenis.stop();
-  document.getElementById('skip').onclick=end;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){end();return;}
-  (function tick(now){
-    if(done)return;
-    var p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,2.2),n=Math.round(e*100);
-    inn.textContent=pad(n);ib.style.strokeDashoffset=289*(1-e);
-    var w=Math.min(2,Math.floor(e*3));
-    if(w!==cur){cur=w;iw.classList.add('sw');setTimeout(function(){iw.textContent=words[cur];iw.classList.remove('sw')},300)}
-    if(p>=1){setTimeout(end,250);return}
-    requestAnimationFrame(tick);
-  })(t0);
-  setTimeout(function(){if(window.__heroIn)window.__heroIn()},7500);
-})();
+(function(){if(window.__heroIn)window.__heroIn()})();
 
 ;
 
