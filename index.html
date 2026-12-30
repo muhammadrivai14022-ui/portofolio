@@ -11,9 +11,6 @@
 <meta property="og:url" content="https://muhammadrivai.web.id/">
 <link rel="canonical" href="https://muhammadrivai.web.id/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="image" href="foto.webp" fetchpriority="high">
-<link rel="preload" as="image" href="hx-p-bg.webp" media="(max-aspect-ratio: 999/1000)">
-<link rel="preload" as="image" href="hx-l-bg.webp" media="(min-aspect-ratio: 1/1)">
 <meta name="robots" content="index,follow,max-image-preview:large"><meta name="author" content="Muhammad Rivai">
 <meta property="og:site_name" content="Muhammad Rivai"><meta property="og:image" content="https://muhammadrivai.web.id/foto.webp"><meta property="og:image:width" content="440"><meta property="og:image:height" content="1353"><meta property="og:image:alt" content="Muhammad Rivai">
 <meta name="twitter:image" content="https://muhammadrivai.web.id/foto.webp">
@@ -429,6 +426,12 @@ body.ld .hx-t,body.ld .hx-pw{opacity:0}
 .cv .cta{justify-content:center}
 @media(prefers-reduced-motion:reduce){.cert{transition:none}.certs.shake .cert,.cv img{animation:none}}
 
+/* layar pembuka dimatikan */
+.hx[hidden]{display:none}
+.top{padding-top:96px}
+
+@media(max-width:760px){.role-line .typed{display:block;min-height:1.6em;white-space:nowrap}}
+
 .skip{position:absolute;left:12px;top:-60px;z-index:200;background:#f4f4f5;color:#09090b;padding:10px 14px;border-radius:8px}.skip:focus{top:12px}
 </style>
 </head><body>
@@ -441,15 +444,15 @@ body.ld .hx-t,body.ld .hx-pw{opacity:0}
 <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5l1.2-4.3A8.5 8.5 0 1 1 8 19.4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8c-.4 1.600.7 3.900 2.300 5.200 1.400 1.100 3 1.700 4 1.200l.5-1.300-1.800-.9-.8.8c-.9-.4-1.800-1.200-2.300-2.200l.7-.8-.8-1.800Z"/></symbol>
 </defs></svg>
 <nav class="pill" aria-label="Menu halaman">
-    <a href="#home" class="on">Home</a><a href="#tentang">Tentang</a><a href="#karya">Portfolio</a><a href="#sertifikat">Sertifikat</a><a href="#progres">Progres</a><a href="#cerita">Cerita</a><a href="#kontak">Kontak</a>
+    <a href="#profil" class="on">Home</a><a href="#tentang">Tentang</a><a href="#karya">Portfolio</a><a href="#sertifikat">Sertifikat</a><a href="#progres">Progres</a><a href="#cerita">Cerita</a><a href="#kontak">Kontak</a>
   </nav>
 <div class="mascot" id="mascot" aria-hidden="true"><svg viewBox="0 0 48 52" width="44" height="48"><path d="M14 33L8 45L26 36Z" fill="#fff"/><circle cx="24" cy="20" r="19" fill="#fff"/><ellipse cx="17" cy="19" rx="2.6" ry="3.2" fill="#0b0b10"/><ellipse cx="31" cy="19" rx="2.6" ry="3.2" fill="#0b0b10"/><ellipse cx="11.5" cy="24.5" rx="3.6" ry="2.4" fill="#f7a6c8"/><ellipse cx="36.5" cy="24.5" rx="3.6" ry="2.4" fill="#f7a6c8"/><path d="M19 26Q24 31 29 26" stroke="#0b0b10" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></div>
-<section id="home" class="hx" aria-label="Beranda">
+<section id="home" hidden class="hx" aria-label="Beranda">
   <div class="hx-sky"></div>
-  <picture class="hx-m m1"><source media="(min-aspect-ratio: 1/1)" srcset="hx-l-bg.webp"><img src="hx-p-bg.webp" alt="" width="900" height="1500" decoding="async" fetchpriority="high"></picture>
+  <picture class="hx-m m1"><img alt="" width="900" height="1500" decoding="async" fetchpriority="high"></picture>
   <p class="hx-t"><span>WELCOME TO</span> <span>MY PORTFOLIO</span></p>
-  <div class="hx-pw"><img class="hx-p" src="foto.webp" width="440" height="1353" alt="Muhammad Rivai" decoding="async" fetchpriority="high"></div>
-  <picture class="hx-m m3"><source media="(min-aspect-ratio: 1/1)" srcset="hx-l-fg.webp"><img src="hx-p-fg.webp" alt="" width="900" height="1500" decoding="async"></picture>
+  <div class="hx-pw"><img class="hx-p" width="440" height="1353" alt="Muhammad Rivai" decoding="async" fetchpriority="high"></div>
+  <picture class="hx-m m3"><img alt="" width="900" height="1500" decoding="async"></picture>
   <div class="hx-g"></div>
   <a class="hx-s" href="#profil" aria-label="Gulir ke bawah">SCROLL</a>
 </section>
@@ -481,7 +484,7 @@ body.ld .hx-t,body.ld .hx-pw{opacity:0}
           <div class="tag-body">
             <div class="t-head"><span class="t-logo">AX</span><span class="t-brand">APAIX TOOLS</span><em>ID &middot; 001</em></div>
             <div class="t-photo">
-              <img width="400" height="524" decoding="async" src="k0.webp" loading="lazy" alt="Foto Muhammad Rivai"><div class="hmask" id="hmask" aria-hidden="true"><svg viewBox="0 0 100 120" preserveAspectRatio="none"><defs><clipPath id="hc"><ellipse cx="50" cy="60" rx="48" ry="58"/></clipPath><radialGradient id="hg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#e5303c"/><stop offset="1" stop-color="#a50f1d"/></radialGradient></defs><ellipse cx="50" cy="60" rx="48" ry="58" fill="url(#hg)"/><g clip-path="url(#hc)" fill="none" stroke="#2a0307" stroke-width="1.1" stroke-linecap="round"><path d="M50 0V120M0 60H100M8 15L92 105M92 15L8 105M25 0L75 120M75 0L25 120M0 30L100 90M100 30L0 90"/><ellipse cx="50" cy="60" rx="14" ry="17"/><ellipse cx="50" cy="60" rx="28" ry="34"/><ellipse cx="50" cy="60" rx="42" ry="50"/></g><ellipse cx="50" cy="60" rx="48" ry="58" fill="none" stroke="#2a0307" stroke-width="2"/><path d="M8 60Q24 40 46 66Q26 76 8 60Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M92 60Q76 40 54 66Q74 76 92 60Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="hspot" id="hspot" title="Tahan kepala"></div>
+              <img width="400" height="524" decoding="async" src="k0.webp" alt="Foto Muhammad Rivai"><div class="hmask" id="hmask" aria-hidden="true"><svg viewBox="0 0 100 120" preserveAspectRatio="none"><defs><clipPath id="hc"><ellipse cx="50" cy="60" rx="48" ry="58"/></clipPath><radialGradient id="hg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#e5303c"/><stop offset="1" stop-color="#a50f1d"/></radialGradient></defs><ellipse cx="50" cy="60" rx="48" ry="58" fill="url(#hg)"/><g clip-path="url(#hc)" fill="none" stroke="#2a0307" stroke-width="1.1" stroke-linecap="round"><path d="M50 0V120M0 60H100M8 15L92 105M92 15L8 105M25 0L75 120M75 0L25 120M0 30L100 90M100 30L0 90"/><ellipse cx="50" cy="60" rx="14" ry="17"/><ellipse cx="50" cy="60" rx="28" ry="34"/><ellipse cx="50" cy="60" rx="42" ry="50"/></g><ellipse cx="50" cy="60" rx="48" ry="58" fill="none" stroke="#2a0307" stroke-width="2"/><path d="M8 60Q24 40 46 66Q26 76 8 60Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/><path d="M92 60Q76 40 54 66Q74 76 92 60Z" fill="#fff" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg></div><div class="hspot" id="hspot" title="Tahan kepala"></div>
               <span class="t-side" aria-hidden="true">MUHAMMAD RIVAI</span>
               <span class="t-big" aria-hidden="true">DEVELOPER</span>
             </div>
@@ -683,6 +686,6 @@ body.ld .hx-t,body.ld .hx-pw{opacity:0}
 </main>
 
 <script src="vendor.js?v=5" defer></script>
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=6" defer></script>
 <script src="sertifikat.js" defer></script>
 </body></html>

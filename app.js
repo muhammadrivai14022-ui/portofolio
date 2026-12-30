@@ -21,6 +21,8 @@ var f=document.getElementById('gf');if(f){if(f.sheet)f.media='all';else f.addEve
   /* GSAP: animasi masuk */
   if (window.gsap) {
     gsap.registerPlugin(ScrollTrigger, SplitText);
+    /* HP: tanpa animasi pembuka supaya teks langsung tampil (LCP) */
+    if (!window.matchMedia('(max-width: 760px)').matches) {
     var split = SplitText.create('#nama', { type: 'words,chars', wordsClass: 'nw', aria: 'none' });
     var tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
     tl.from('.kicker', { y: 12, opacity: 0, duration: .5 }, 0)
@@ -29,9 +31,10 @@ var f=document.getElementById('gf');if(f){if(f.sheet)f.media='all';else f.addEve
       .from('.top .social li', { y: 18, opacity: 0, duration: .5, stagger: .1 }, .75)
       .from('.top .btn', { y: 14, opacity: 0, duration: .5, stagger: .08 }, .7)
       
-      .from('#idcard', { y: -720, duration: 2, ease: 'elastic.out(1, .75)', force3D: true, onComplete: function () { window.__drop = 0; } }, .25);
-    window.__drop = 1;
+      ;
     window.__heroIn = function () { var h = document.getElementById('profil'); if ('IntersectionObserver' in window && h) { var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { o.disconnect(); tl.play(); } }, { threshold: .2 }); o.observe(h); } else tl.play(); };
+
+    }
 
     gsap.utils.toArray('section').forEach(function (sec) {
       gsap.from(sec.children, { y: 36, opacity: 0, duration: .8, ease: 'power3.out', stagger: .12,
@@ -98,7 +101,7 @@ var f=document.getElementById('gf');if(f){if(f.sheet)f.media='all';else f.addEve
     var io = new IntersectionObserver(function (en) {
       en.forEach(function (x) { if (x.isIntersecting) links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + x.target.id); }); });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    ['home', 'tentang', 'karya', 'progres', 'cerita', 'kontak'].forEach(function (id) { var e = document.getElementById(id); if (e) io.observe(e); });
+    ['profil', 'tentang', 'karya', 'sertifikat', 'progres', 'cerita', 'kontak'].forEach(function (id) { var e = document.getElementById(id); if (e) io.observe(e); });
   }
 
   /* Kartu: tarik, goyang, lempar (GSAP Draggable + Inertia) */
@@ -107,11 +110,14 @@ var f=document.getElementById('gf');if(f){if(f.sheet)f.media='all';else f.addEve
   var stage = document.getElementById('stage'), card = document.getElementById('idcard'), inner = card.querySelector('.card-in'), strap = document.getElementById('strap');
   var back, delayed, coarse = window.matchMedia('(pointer: coarse)').matches;
   function ax() { return stage.clientWidth / 2; }
+  var lastD = '';
   function drawStrap() {
     var x = gsap.getProperty(card, 'x'), y = gsap.getProperty(card, 'y');
     var cxp = ax() + x, cyp = 150 + y - 14, sway = gsap.getProperty(inner, 'rotation');
-    var mx = (ax() + cxp) / 2 + sway * 1.5, my = cyp * .55;
-    strap.setAttribute('d', 'M' + ax() + ' -10 Q' + mx + ' ' + my + ' ' + cxp + ' ' + cyp);
+    var mx = (ax() + cxp) / 2 + (coarse ? 0 : sway * 1.5), my = cyp * .55;
+    var d = 'M' + ax() + ' -10 Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + cxp.toFixed(1) + ' ' + cyp.toFixed(1);
+    if (d === lastD) return; /* kartu diam: tidak perlu gambar ulang */
+    lastD = d; strap.setAttribute('d', d);
     gsap.set(card, { rotation: Math.max(-35, Math.min(35, x / 5)), transformOrigin: '50% 0' });
   }
   var copy = document.querySelector('.copy'), qx = gsap.quickTo(copy, 'x', { duration: .9, ease: 'power3.out' }), qy = gsap.quickTo(copy, 'y', { duration: .9, ease: 'power3.out' });
@@ -119,7 +125,7 @@ var f=document.getElementById('gf');if(f){if(f.sheet)f.media='all';else f.addEve
   drawStrap();
   new IntersectionObserver(function (e) {
     gsap.ticker.remove(drawStrap); gsap.ticker.remove(follow);
-    if (e[0].isIntersecting) { gsap.ticker.add(drawStrap); gsap.ticker.add(follow); }
+    if (e[0].isIntersecting) { gsap.ticker.add(drawStrap); if (!coarse) gsap.ticker.add(follow); }
   }, { rootMargin: '100px' }).observe(stage);
   if (!reduce) gsap.to(inner, { rotation: 2.2, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1, startAt: { rotation: -2.2 } });
   function springBack() { back = gsap.to(card, { x: 0, y: 0, duration: 1.8, ease: 'elastic.out(1, 0.35)' }); }
