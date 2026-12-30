@@ -85,10 +85,6 @@ var f=document.getElementById('gf');if(f){if(f.sheet)f.media='all';else f.addEve
     ci += del ? -1 : 1; setTimeout(tick, del ? 35 : 70);
   })();
 
-  /* Barcode */
-  var bc = document.getElementById('barcode');
-  for (var b = 0; b < 46; b++) { var el = document.createElement('i'); el.style.width = (Math.random() > .6 ? 3 : (Math.random() > .5 ? 2 : 1)) + 'px'; el.style.marginRight = (Math.random() > .5 ? 2 : 1) + 'px'; bc.appendChild(el); }
-
   /* Navigasi */
   var links = [].slice.call(document.querySelectorAll('.pill a'));
   links.forEach(function (a) {
@@ -104,38 +100,6 @@ var f=document.getElementById('gf');if(f){if(f.sheet)f.media='all';else f.addEve
     ['profil', 'tentang', 'karya', 'sertifikat', 'progres', 'cerita', 'kontak'].forEach(function (id) { var e = document.getElementById(id); if (e) io.observe(e); });
   }
 
-  /* Kartu: tarik, goyang, lempar (GSAP Draggable + Inertia) */
-  if (!window.gsap || !window.Draggable) return;
-  gsap.registerPlugin(Draggable, InertiaPlugin);
-  var stage = document.getElementById('stage'), card = document.getElementById('idcard'), inner = card.querySelector('.card-in'), strap = document.getElementById('strap');
-  var back, delayed, coarse = window.matchMedia('(pointer: coarse)').matches;
-  var half = 0;
-  function ax() { return half || (half = stage.clientWidth / 2); }
-  window.addEventListener('resize', function () { half = 0; });
-  var lastD = '';
-  function drawStrap() {
-    var x = gsap.getProperty(card, 'x'), y = gsap.getProperty(card, 'y');
-    var cxp = ax() + x, cyp = 150 + y - 14, sway = gsap.getProperty(inner, 'rotation');
-    var mx = (ax() + cxp) / 2 + (coarse ? 0 : sway * 1.5), my = cyp * .55;
-    var d = 'M' + ax() + ' -10 Q' + mx.toFixed(1) + ' ' + my.toFixed(1) + ' ' + cxp.toFixed(1) + ' ' + cyp.toFixed(1);
-    if (d === lastD) return; /* kartu diam: tidak perlu gambar ulang */
-    lastD = d; strap.setAttribute('d', d);
-    gsap.set(card, { rotation: Math.max(-35, Math.min(35, x / 5)), transformOrigin: '50% 0' });
-  }
-  var copy = document.querySelector('.copy'), qx = gsap.quickTo(copy, 'x', { duration: .9, ease: 'power3.out' }), qy = gsap.quickTo(copy, 'y', { duration: .9, ease: 'power3.out' });
-  function follow() { if (window.__drop) return; qx(gsap.getProperty(card, 'x') * .08); qy(gsap.getProperty(card, 'y') * .08); }
-  drawStrap();
-  new IntersectionObserver(function (e) {
-    gsap.ticker.remove(drawStrap); gsap.ticker.remove(follow);
-    if (e[0].isIntersecting) { gsap.ticker.add(drawStrap); if (!coarse) gsap.ticker.add(follow); }
-  }, { rootMargin: '100px' }).observe(stage);
-  if (!reduce) gsap.to(inner, { rotation: 2.2, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1, startAt: { rotation: -2.2 } });
-  function springBack() { back = gsap.to(card, { x: 0, y: 0, duration: 1.8, ease: 'elastic.out(1, 0.35)' }); }
-  Draggable.create(card, {
-    type: coarse ? 'x' : 'x,y', bounds: stage, inertia: true, edgeResistance: .85, allowContextMenu: true,
-    onPress: function () { if (back) back.kill(); if (delayed) delayed.kill(); gsap.to(inner, { scale: 1.04, duration: .2 }); },
-    onRelease: function () { gsap.to(inner, { scale: 1, duration: .3 }); delayed = gsap.delayedCall(.9, springBack); }
-  });
 })();
 
 ;
