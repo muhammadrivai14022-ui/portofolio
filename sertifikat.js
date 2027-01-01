@@ -8,7 +8,7 @@
     box.classList.add('open');
     cards.forEach((c, i) => {
       c.style.setProperty('--x', rand(9) + '%');
-      c.style.setProperty('--y', (i ? 82 : -82) + rand(16) + 'px');
+      c.style.setProperty('--y', 'calc(' + (i - 1) * 85 + '% + ' + rand(12) + 'px)');
       c.style.setProperty('--r', rand(16) + 'deg');
       c.style.zIndex = Math.random() * 5 | 0;
     });
@@ -20,7 +20,6 @@
     const img = c.firstElementChild;
     $('cv-img').src = img.src; $('cv-img').alt = img.alt;
     $('cv-t').textContent = c.dataset.judul;
-    $('cv-link').href = c.dataset.url;
     dlg.showModal();
   }));
   box.addEventListener('click', e => { if (e.target === box) scatter(); });

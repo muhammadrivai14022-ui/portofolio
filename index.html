@@ -452,6 +452,23 @@ body.ld .hx-t,body.ld .hx-pw{opacity:0}
 .pf .k3{left:31%;bottom:-6%;width:9px;height:9px;animation-delay:-1s}
 @media(prefers-reduced-motion:reduce){.pf i,.pf b{animation:none}}
 
+/* bingkai emas, 3 sertifikat, badge */
+.certs{height:clamp(500px,150vw,760px)}
+.cert{width:min(78%,380px);padding:9px;border-radius:6px;background:linear-gradient(135deg,#8a6a24,#f7e3a1 22%,#b8902f 45%,#fff3c4 62%,#9c7628 82%,#e9cd7a)}
+.cert::after{content:"";position:absolute;inset:4px;border:1px solid rgba(60,40,5,.65);pointer-events:none}
+.cert img{aspect-ratio:1100/778;object-fit:contain;background:#fff;border-radius:2px}
+.cert:nth-child(3){--r:-1deg;--y:6px}
+.certs.open .cert:nth-child(1){--x:-7%;--y:-85%;--r:-9deg}
+.certs.open .cert:nth-child(2){--x:7%;--y:0px;--r:7deg}
+.certs.open .cert:nth-child(3){--x:-4%;--y:85%;--r:-5deg}
+.cv img{border:10px solid;border-image:linear-gradient(135deg,#8a6a24,#f7e3a1,#b8902f,#fff3c4,#9c7628) 1;background:#fff}
+.badges{list-style:none;display:flex;justify-content:center;gap:12px;padding:0;margin:0}
+.badges li{width:min(30%,130px)}
+.badges img{display:block;width:100%;height:auto;animation:melayang 3s ease-in-out infinite alternate}
+.badges li:nth-child(2) img{animation-delay:-1s}.badges li:nth-child(3) img{animation-delay:-2s}
+@keyframes melayang{to{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.badges img{animation:none}}
+
 .skip{position:absolute;left:12px;top:-60px;z-index:200;background:#f4f4f5;color:#09090b;padding:10px 14px;border-radius:8px}.skip:focus{top:12px}
 </style>
 </head><body>
@@ -611,13 +628,15 @@ body.ld .hx-t,body.ld .hx-pw{opacity:0}
     <h2 id="t-cert">Sertifikat</h2>
     <p class="lead" id="cert-hint">Ketuk tumpukan untuk menghamburkan, lalu ketuk salah satu untuk memperbesar.</p>
     <div class="certs" id="certs">
-      <button type="button" class="cert" data-judul="Belajar Dasar Manajemen Proyek" data-url="https://www.dicoding.com/certificates/MRZMVW16LZYQ" aria-label="Sertifikat Belajar Dasar Manajemen Proyek"><img src="sertifikat-manajemen-proyek.webp" alt="Sertifikat Dicoding: Belajar Dasar Manajemen Proyek" width="1100" height="778" loading="lazy" decoding="async"></button>
-      <button type="button" class="cert" data-judul="Memulai Pemrograman Dengan Java" data-url="https://www.dicoding.com/certificates/07Z6Q7Y7MZQR" aria-label="Sertifikat Memulai Pemrograman Dengan Java"><img src="sertifikat-java.webp" alt="Sertifikat Dicoding: Memulai Pemrograman Dengan Java" width="1100" height="778" loading="lazy" decoding="async"></button>
+      <button type="button" class="cert" data-judul="Belajar Dasar Manajemen Proyek" aria-label="Sertifikat Belajar Dasar Manajemen Proyek"><img src="sertifikat-manajemen-proyek.webp" alt="Sertifikat Belajar Dasar Manajemen Proyek" width="1100" height="778" loading="lazy" decoding="async"></button>
+      <button type="button" class="cert" data-judul="Memulai Pemrograman Dengan Java" aria-label="Sertifikat Memulai Pemrograman Dengan Java"><img src="sertifikat-java.webp" alt="Sertifikat Memulai Pemrograman Dengan Java" width="1100" height="778" loading="lazy" decoding="async"></button>
+      <button type="button" class="cert" data-judul="Apply AI at Work (OpenAI Academy)" aria-label="Sertifikat Apply AI at Work (OpenAI Academy)"><img src="sertifikat-openai.webp" alt="Sertifikat Apply AI at Work (OpenAI Academy)" width="1024" height="791" loading="lazy" decoding="async"></button>
     </div>
+    <ul class="badges"><li><img src="badge-ai.webp" alt="Badge OpenAI Academy: AI Foundations" width="240" height="240" loading="lazy" decoding="async"></li><li><img src="badge-applied.webp" alt="Badge OpenAI Academy: Applied AI Foundations" width="240" height="240" loading="lazy" decoding="async"></li><li><img src="badge-agents.webp" alt="Badge OpenAI Academy: Agents and Workflows" width="240" height="240" loading="lazy" decoding="async"></li></ul>
     <dialog class="cv" id="cv" aria-labelledby="cv-t">
       <img id="cv-img" alt="">
       <p id="cv-t"></p>
-      <div class="cta"><a class="btn" id="cv-link" target="_blank" rel="noopener noreferrer">Verifikasi &nearr;</a><button type="button" class="btn ghost" id="cv-close">Tutup</button></div>
+      <div class="cta"><button type="button" class="btn ghost" id="cv-close">Tutup</button></div>
     </dialog>
   </section>
 
@@ -690,5 +709,5 @@ body.ld .hx-t,body.ld .hx-pw{opacity:0}
 
 <script src="vendor.js?v=5" defer></script>
 <script src="app.js?v=8" defer></script>
-<script src="sertifikat.js" defer></script>
+<script src="sertifikat.js?v=2" defer></script>
 </body></html>
