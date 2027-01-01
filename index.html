@@ -453,14 +453,16 @@ body.ld .hx-t,body.ld .hx-pw{opacity:0}
 @media(prefers-reduced-motion:reduce){.pf i,.pf b{animation:none}}
 
 /* bingkai emas, 3 sertifikat, badge */
-.certs{height:clamp(500px,150vw,760px)}
+.certs{height:clamp(620px,190vw,940px)}
 .cert{width:min(78%,380px);padding:9px;border-radius:6px;background:linear-gradient(135deg,#8a6a24,#f7e3a1 22%,#b8902f 45%,#fff3c4 62%,#9c7628 82%,#e9cd7a)}
 .cert::after{content:"";position:absolute;inset:4px;border:1px solid rgba(60,40,5,.65);pointer-events:none}
 .cert img{aspect-ratio:1100/778;object-fit:contain;background:#fff;border-radius:2px}
 .cert:nth-child(3){--r:-1deg;--y:6px}
-.certs.open .cert:nth-child(1){--x:-7%;--y:-85%;--r:-9deg}
-.certs.open .cert:nth-child(2){--x:7%;--y:0px;--r:7deg}
-.certs.open .cert:nth-child(3){--x:-4%;--y:85%;--r:-5deg}
+.cert:nth-child(4){--r:3deg;--y:-8px}
+.certs.open .cert:nth-child(1){--x:-7%;--y:-117%;--r:-9deg}
+.certs.open .cert:nth-child(2){--x:7%;--y:-39%;--r:7deg}
+.certs.open .cert:nth-child(3){--x:-6%;--y:39%;--r:-6deg}
+.certs.open .cert:nth-child(4){--x:6%;--y:117%;--r:5deg}
 .cv img{border:10px solid;border-image:linear-gradient(135deg,#8a6a24,#f7e3a1,#b8902f,#fff3c4,#9c7628) 1;background:#fff}
 .badges{list-style:none;display:flex;justify-content:center;gap:12px;padding:0;margin:0}
 .badges li{width:min(30%,130px)}
@@ -626,12 +628,13 @@ body.ld .hx-t,body.ld .hx-pw{opacity:0}
 
   <section id="sertifikat" aria-labelledby="t-cert">
     <h2 id="t-cert">Sertifikat</h2>
-    <p class="lead">Saya memiliki sertifikat Dasar Manajemen Proyek dan Memulai Pemrograman Dengan Java dari Dicoding, serta Apply AI at Work dari OpenAI Academy.</p>
+    <p class="lead">Saya memiliki sertifikat Dasar Manajemen Proyek dan Memulai Pemrograman Dengan Java dari Dicoding, Dasar-dasar HTML dan CSS dari Codepolitan, serta Apply AI at Work dari OpenAI Academy.</p>
     <p class="lead" id="cert-hint">Ketuk tumpukan untuk menghamburkan, lalu ketuk salah satu untuk memperbesar.</p>
     <div class="certs" id="certs">
       <button type="button" class="cert" data-judul="Belajar Dasar Manajemen Proyek" aria-label="Sertifikat Belajar Dasar Manajemen Proyek"><img src="sertifikat-manajemen-proyek.webp" alt="Sertifikat Belajar Dasar Manajemen Proyek" width="1100" height="778" loading="lazy" decoding="async"></button>
       <button type="button" class="cert" data-judul="Memulai Pemrograman Dengan Java" aria-label="Sertifikat Memulai Pemrograman Dengan Java"><img src="sertifikat-java.webp" alt="Sertifikat Memulai Pemrograman Dengan Java" width="1100" height="778" loading="lazy" decoding="async"></button>
       <button type="button" class="cert" data-judul="Apply AI at Work (OpenAI Academy)" aria-label="Sertifikat Apply AI at Work (OpenAI Academy)"><img src="sertifikat-openai.webp" alt="Sertifikat Apply AI at Work (OpenAI Academy)" width="1024" height="791" loading="lazy" decoding="async"></button>
+      <button type="button" class="cert" data-judul="Dasar-dasar HTML dan CSS (Codepolitan)" aria-label="Sertifikat Dasar-dasar HTML dan CSS (Codepolitan)"><img src="sertifikat-htmlcss.webp" alt="Sertifikat Dasar-dasar HTML dan CSS (Codepolitan)" width="1100" height="778" loading="lazy" decoding="async"></button>
     </div>
     <ul class="badges"><li><img src="badge-ai.webp" alt="Badge OpenAI Academy: AI Foundations" width="240" height="240" loading="lazy" decoding="async"></li><li><img src="badge-applied.webp" alt="Badge OpenAI Academy: Applied AI Foundations" width="240" height="240" loading="lazy" decoding="async"></li><li><img src="badge-agents.webp" alt="Badge OpenAI Academy: Agents and Workflows" width="240" height="240" loading="lazy" decoding="async"></li></ul>
     <dialog class="cv" id="cv" aria-labelledby="cv-t">
@@ -710,5 +713,5 @@ body.ld .hx-t,body.ld .hx-pw{opacity:0}
 
 <script src="vendor.js?v=5" defer></script>
 <script src="app.js?v=8" defer></script>
-<script src="sertifikat.js?v=2" defer></script>
+<script src="sertifikat.js?v=3" defer></script>
 </body></html>

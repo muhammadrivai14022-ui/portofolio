@@ -8,7 +8,7 @@
     box.classList.add('open');
     cards.forEach((c, i) => {
       c.style.setProperty('--x', rand(9) + '%');
-      c.style.setProperty('--y', 'calc(' + (i - 1) * 85 + '% + ' + rand(12) + 'px)');
+      c.style.setProperty('--y', 'calc(' + (i - (cards.length - 1) / 2) * 78 + '% + ' + rand(12) + 'px)');
       c.style.setProperty('--r', rand(16) + 'deg');
       c.style.zIndex = Math.random() * 5 | 0;
     });
